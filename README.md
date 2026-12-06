@@ -10,8 +10,13 @@ Currently updates:
   pinned to the tag in `WLINK_TAG`. The fork is used rather than
   [ch32-rs/wlink](https://github.com/ch32-rs/wlink) because upstream cannot
   program the CH32H4 family.
-* `tool-wchisp` from [nightly builds](https://github.com/ch32-rs/wchisp)
-  (commented out in `main()`).
+* `tool-wchisp` from our fork,
+  [Community-PIO-CH32V/wchisp](https://github.com/Community-PIO-CH32V/wchisp),
+  pinned to the release in `WCHISP_TAG`: a pinned upstream commit, built with
+  Intel macOS, which upstream's nightly no longer has.
+
+`python packageupdater.py tool-wchisp` builds only that package; without
+arguments, all of them.
 
 Run it with `python packageupdater.py` from this directory. It prints a
 `pio pkg publish` command per generated tarball; nothing is published on its

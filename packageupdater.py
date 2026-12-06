@@ -19,46 +19,52 @@ class PIOPackage:
     # normalize_tarball() for why this is not done with chmod.
     exec_files : tuple = ()
 
+# Our fork, built from a pinned upstream commit, like wlink below: upstream
+# only publishes a moving "nightly" (no release since v0.3.0, 2024-10, which
+# predates CH570/CH572 and CH32H417 support) and no longer builds for Intel
+# Macs. The fork's release branch adds the macos-x64 build back.
+WCHISP_TAG = "v0.3.0-f51b1ce.1"
+WCHISP_REL = f"https://github.com/Community-PIO-CH32V/wchisp/releases/download/{WCHISP_TAG}"
+
 WCHISP_PKG = PIOPackage(
     "tool-wchisp",
     {
-        "windows_amd64": "https://github.com/ch32-rs/wchisp/releases/download/nightly/wchisp-win-x64.zip",
+        "windows_amd64": f"{WCHISP_REL}/wchisp-{WCHISP_TAG}-win-x64.zip",
         #"windows_x86": "",
         # No Windows ARM64 or ARM32 builds.
         # Linux
-        "linux_x86_64": "https://github.com/ch32-rs/wchisp/releases/download/nightly/wchisp-linux-x64.tar.gz",
+        "linux_x86_64": f"{WCHISP_REL}/wchisp-{WCHISP_TAG}-linux-x64.tar.gz",
         #"linux_i686": "",
-        "linux_aarch64": "https://github.com/ch32-rs/wchisp/releases/download/nightly/wchisp-linux-aarch64.tar.gz",
+        "linux_aarch64": f"{WCHISP_REL}/wchisp-{WCHISP_TAG}-linux-aarch64.tar.gz",
         #"linux_armv7l": "",
         #"linux_armv6l": "",
         # Mac (Intel and ARM are separate)
-        "darwin_x86_64": "https://github.com/ch32-rs/wchisp/releases/download/nightly/wchisp-macos-x64.tar.gz",
-        "darwin_arm64": "https://github.com/ch32-rs/wchisp/releases/download/nightly/wchisp-macos-arm64.tar.gz"
+        "darwin_x86_64": f"{WCHISP_REL}/wchisp-{WCHISP_TAG}-macos-x64.tar.gz",
+        "darwin_arm64": f"{WCHISP_REL}/wchisp-{WCHISP_TAG}-macos-arm64.tar.gz"
     },
     package_template="""{
   "name": "tool-wchisp",
   "version": "0.30.230228",
-  "description": "WCH ISP Tool in Rust",
+  "description": "WCH ISP Tool in Rust. Community-PIO-CH32V build of a pinned upstream commit, with Intel macOS.",
   "keywords": [
     "tools",
     "uploader",
     "risc-v"
   ],
-  "homepage": "https://ch32-rs.github.io/wchisp/",
-  "license": " GPL-2.0-only",
+  "homepage": "https://github.com/ch32-rs/wchisp",
+  "license": "GPL-2.0-only",
   "system": [
     "windows_x86",
     "windows_amd64"
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/ch32-rs/wchisp"
+    "url": "https://github.com/Community-PIO-CH32V/wchisp"
   }
 }""",
-    # chmod is handled by normalize_tarball() now, on any host.
-    extra_cmds= {
-        "darwin_arm64": "rm -rf wchisp-macos-arm64"
-    },
+    # chmod is handled by normalize_tarball() now, on any host. The archives
+    # hold one wchisp-<artifact>/ folder, which build_package() flattens.
+    extra_cmds= {},
     exec_files=("wchisp",)
 )
 
@@ -228,8 +234,12 @@ def build_package(package: PIOPackage):
     for genned_file in sorted(THIS_DIR.glob(pattern)):
         print("pio pkg publish --type tool --owner \"community-ch32v\" --notify \"" + str(genned_file) + "\"")
 def main():
-    # build_package(WCHISP_PKG)
-    build_package(WLINK_PKG)
+    # Build only what is named on the command line (tool-wchisp, tool-wlink);
+    # all packages without arguments.
+    import sys
+    packages = {p.name: p for p in (WCHISP_PKG, WLINK_PKG)}
+    for name in sys.argv[1:] or packages:
+        build_package(packages[name])
 
 if __name__ == '__main__':
     main()
