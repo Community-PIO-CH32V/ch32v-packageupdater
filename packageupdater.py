@@ -74,7 +74,7 @@ WCHISP_PKG = PIOPackage(
 # the same binaries -- the previous config mixed v0.1.1 with nightly for
 # darwin_x86_64 alone, which meant one platform silently tracked a moving
 # target. Bump this one line to take a newer fork release.
-WLINK_TAG = "v0.1.2-ch32h4.1"
+WLINK_TAG = "v0.1.3-romram.1"
 WLINK_REL = f"https://github.com/Community-PIO-CH32V/wlink/releases/download/{WLINK_TAG}"
 
 WLINK_PKG = PIOPackage(
@@ -98,7 +98,7 @@ WLINK_PKG = PIOPackage(
     package_template="""{
   "name": "tool-wlink",
   "version": "0.23.240627",
-  "description": "An open source WCH-Link library/command line tool written in Rust. Community-PIO-CH32V fork, which adds CH32H4 (QingKe V5) programming.",
+  "description": "An open source WCH-Link library/command line tool written in Rust. Community-PIO-CH32V fork, which adds CH32H4 (QingKe V5) programming and the rom-ram-split command (code flash/SRAM split).",
   "keywords": [
     "tools",
     "uploader",
