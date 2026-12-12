@@ -23,7 +23,7 @@ class PIOPackage:
 # only publishes a moving "nightly" (no release since v0.3.0, 2024-10, which
 # predates CH570/CH572 and CH32H417 support) and no longer builds for Intel
 # Macs. The fork's release branch adds the macos-x64 build back.
-WCHISP_TAG = "v0.3.0-cfg.1"
+WCHISP_TAG = "v0.3.0-cfg.2"
 WCHISP_REL = f"https://github.com/Community-PIO-CH32V/wchisp/releases/download/{WCHISP_TAG}"
 
 WCHISP_PKG = PIOPackage(
@@ -44,8 +44,8 @@ WCHISP_PKG = PIOPackage(
     },
     package_template="""{
   "name": "tool-wchisp",
-  "version": "0.30.230228",
-  "description": "WCH ISP Tool in Rust. Community-PIO-CH32V build of a pinned upstream commit, with Intel macOS, the config rom-ram-split command (code flash/SRAM split), config set and the datasheet config defaults of the CH58x and CH570/CH572.",
+  "version": "0.31.230228",
+  "description": "WCH ISP Tool in Rust. Community-PIO-CH32V build of a pinned upstream commit, with Intel macOS, the config rom-ram-split command (code flash/SRAM split), config set and the datasheet config defaults of the CH58x, CH59x and CH570/CH572.",
   "keywords": [
     "tools",
     "uploader",
