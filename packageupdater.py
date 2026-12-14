@@ -74,7 +74,7 @@ WCHISP_PKG = PIOPackage(
 # the same binaries -- the previous config mixed v0.1.1 with nightly for
 # darwin_x86_64 alone, which meant one platform silently tracked a moving
 # target. Bump this one line to take a newer fork release.
-WLINK_TAG = "v0.1.3-ob.2"
+WLINK_TAG = "v0.1.3-rst.1"
 WLINK_REL = f"https://github.com/Community-PIO-CH32V/wlink/releases/download/{WLINK_TAG}"
 
 WLINK_PKG = PIOPackage(
